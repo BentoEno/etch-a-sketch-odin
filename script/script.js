@@ -1,4 +1,5 @@
-const container = document.querySelector('#container')
+const container = document.querySelector('#container');
+const button = document.querySelector('#buttonContainer'); 
 
 function getRandomHexColor() {
   return '#' + Math.floor(Math.random() * 16777215).toString(16);
@@ -9,6 +10,7 @@ function createGrid(num) {
         num = 100
         alert('100 x 100 is the maximum grid numbers')
     } 
+    container.textContent = '';
 
     let total = num * num;
     
@@ -24,7 +26,26 @@ function createGrid(num) {
 
 }
 
-createGrid(16);
+
+
+const btn = document.createElement('button');
+btn.textContent = 'New Canvas';
+button.append(btn);
+btn.addEventListener('click', () => {
+    const newGrid = prompt('How many box row & column would you like?')
+    if (newGrid > 0) {
+        createGrid(parseInt(newGrid));
+    }
+})
+
+let grid = 16;
+createGrid(grid);
+
+// if (newGrid) {
+//     createGrid(newGrid);
+// } else {
+//     createGrid(grid);
+// }
 
 // LOOP create X number of div 
 // SET a class for the div

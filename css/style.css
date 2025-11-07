@@ -2,10 +2,11 @@
     box-sizing: border-box;
     padding: 0;
     margin: 0;
+    text-align: center;
 }
 h1 {
    text-align: center;
-   padding: 1em;
+   padding: 1em 1em 0.5em;
 }
 
 #container {
@@ -22,4 +23,21 @@ h1 {
     width: calc(100%/var(--number));
     aspect-ratio: 1 / 1;
     border: 1px lightgrey solid;
+}
+
+#buttonContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 10px 10px;
+}
+
+button {
+    padding: 10px;
+    color: beige;
+    background-color:brown;
+}
+
+p {
+    margin-bottom: 1em;
 }
