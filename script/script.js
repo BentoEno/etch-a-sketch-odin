@@ -1,16 +1,30 @@
 const container = document.querySelector('#container')
 
+function getRandomHexColor() {
+  return '#' + Math.floor(Math.random() * 16777215).toString(16);
+}
+
 function createGrid(num) {
+    if (num > 100) {
+        num = 100
+        alert('100 x 100 is the maximum grid numbers')
+    } 
+
     let total = num * num;
+    
     for (let index = 1; index <= total; index++) {
         const div = document.createElement('div');
         div.setAttribute('class', 'child');
         div.style.setProperty('--number', num);
+        div.addEventListener('mouseover', () => {
+            div.style.backgroundColor = getRandomHexColor();
+        })
         container.append(div);
     }
+
 }
 
-createGrid(16)
+createGrid(16);
 
 // LOOP create X number of div 
 // SET a class for the div
