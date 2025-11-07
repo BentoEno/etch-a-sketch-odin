@@ -10,9 +10,17 @@ h1 {
 
 #container {
     border: 2px solid lightgrey;
-    height: 960px;
-    width:  960px;
+    width: 960px;
+    aspect-ratio: 1 / 1;
     display: flex;
     margin-right: auto;
     margin-left: auto;
+    flex-wrap: wrap;
+}
+
+.child {
+    color: brown;
+    width: calc(100%/var(--number));
+    aspect-ratio: 1 / 1;
+    border: 1px black solid;
 }
